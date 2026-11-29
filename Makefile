@@ -7,6 +7,9 @@ SRCS = src/main.c $(ALG_SRCS)
 OBJS = $(SRCS:.c=.o)
 TARGET = sort_main
 
+TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
+TEST_TARGET = test_basic
+
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
@@ -15,5 +18,9 @@ $(TARGET): $(OBJS)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+test: $(TEST_SRCS)
+	$(CC) $(CFLAGS) -o $(TEST_TARGET) $(TEST_SRCS)
+	./$(TEST_TARGET)
+
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f $(OBJS) $(TARGET) $(TEST_TARGET)
