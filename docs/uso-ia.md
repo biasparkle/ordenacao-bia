@@ -1,0 +1,28 @@
+# Uso de Ferramentas de IA no Projeto
+
+## Ferramentas Utilizadas
+- [ ] ChatGPT
+- [ ] GitHub Copilot
+- [x] Claude
+- [ ] Gemini
+- [ ] Outra: _______________
+
+## Como Usei (exemplos reais)
+
+Fiz o trabalho sozinha, mas pedi para a IA me ajudar com o estudo e a organização: pedi para ela ler o enunciado e os capítulos do livro e montar um guia de estudo e um plano de desenvolvimento somente com instruções e explicação, sem gerar nenhum código pronto.
+
+| Prompt / Solicitação (resumo) | O que a IA gerou | O que adaptei/validei |
+|----------------------|------------------|-----------------------|
+| Ler o enunciado e os capítulos 8.1, 8.2 e 9 e explicar o que precisa ser feito | Resumo dos requisitos, da estrutura obrigatória e da rubrica | Segui o roteiro de estudo e ativei o WSL, porém deu erro no meu PC e nao consegui abrir |
+| Montar um plano de desenvolvimento detalhado, sem código | Plano em etapas: explicação de cada algoritmo em passos, regras de contagem, ferramentas, benchmark e documentação | Plano inicialmente pensado para o WLS/VSCODE precisei adaptar para o GitHub CODESPACES |
+| O WSL não abria no meu PC. Perguntei se os comandos de instalação do WSL funcionam no GitHub online e pedi para adaptar o guia e o plano para o GitHub Codespaces | Explicação de como o Codespaces substitui o WSL e versões do guia e do PLAN.md adaptadas (repositório criado no site, pasta `/workspaces/ordenacao-bia`, sem `gh auth login` e sem `gh repo create`). Não gerou código dos algoritmos | Instalei as ferramentas e testei os comandos |
+| Como criar o `.gitignore`, os cabeçalhos (`metricas.h`, `algoritmos.h`), o `Makefile` e o `README.md` no Codespace | Comandos de terminal para abrir arquivos no editor, estrutura das structs/protótipos, regras de TAB no Makefile e modelo do README inicial | Conferi os 6 protótipos, a proteção `#ifndef` e a indentação com TABs do Makefile comparando com o PLAN.md |
+
+
+## Validação & Domínio
+- [ ] Compilei e rodei todo código gerado ou sugerido
+- [ ] Consigo explicar o funcionamento de cada algoritmo em 2 minutos
+- [ ] Não submeti blocos inteiros sem revisão linha a linha
+
+## Reflexão Final (3-5 linhas)
+_(escrever no final, com suas palavras: onde a IA ajudou, onde atrapalhou, e o que você aprendeu conferindo as respostas)_
