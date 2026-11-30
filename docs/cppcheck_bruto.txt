@@ -1,0 +1,3 @@
+src/main.c:29:26: style: Parameter 'argv' can be declared as const array [constParameter]
+int main(int argc, char *argv[]) {
+                         ^
