@@ -11,6 +11,9 @@ TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
 TEST_OBJS = $(TEST_SRCS:.c=.o)
 TEST_TARGET = test_basic
 
+BENCH_SRCS = src/bench.c $(ALG_SRCS)
+BENCH_TARGET = sort_bench
+
 COV_FLAGS = -std=c11 -O0 -g --coverage $(WARN)
 PROF_FLAGS = -std=c11 -O0 -g -pg $(WARN)
 PROF_TARGET = sort_profile
@@ -29,6 +32,11 @@ $(TARGET): $(OBJS)
 test: $(TEST_SRCS)
 	$(CC) $(CFLAGS) -o $(TEST_TARGET) $(TEST_SRCS)
 	./$(TEST_TARGET)
+
+bench: $(BENCH_SRCS)
+	mkdir -p docs
+	$(CC) $(CFLAGS) -o $(BENCH_TARGET) $(BENCH_SRCS)
+	./$(BENCH_TARGET)
 
 coverage: clean
 	mkdir -p docs/gcov
@@ -62,4 +70,4 @@ cppcheck:
 	cat docs/cppcheck_bruto.txt
 
 clean:
-	rm -f $(OBJS) $(TEST_OBJS) $(TARGET) $(TEST_TARGET) $(PROF_TARGET) gmon.out *.gcda *.gcno *.gcov src/basicos/*.gcda src/basicos/*.gcno src/avancados/*.gcda src/avancados/*.gcno tests/*.gcda tests/*.gcno
+	rm -f $(OBJS) $(TEST_OBJS) $(TARGET) $(TEST_TARGET) $(BENCH_TARGET) $(PROF_TARGET) gmon.out *.gcda *.gcno *.gcov src/basicos/*.gcda src/basicos/*.gcno src/avancados/*.gcda src/avancados/*.gcno tests/*.gcda tests/*.gcno	
