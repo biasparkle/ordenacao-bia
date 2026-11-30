@@ -2,7 +2,7 @@ CC = gcc
 WARN = -Wall -Wextra -Werror
 CFLAGS = -std=c11 -O2 $(WARN)
 
-ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c src/avancados/merge.c
+ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c src/avancados/merge.c src/avancados/quick.c
 SRCS = src/main.c $(ALG_SRCS)
 OBJS = $(SRCS:.c=.o)
 TARGET = sort_main

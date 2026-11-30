@@ -154,6 +154,30 @@ if (m.comparacoes == 7 && m.trocas == 12) {
     falhas++;
 }
 
+int v7[] = {5, 1, 4, 2, 8};
+m.comparacoes = 0;
+m.trocas = 0;
+quickSort(v7, 5, &m);
+if (m.comparacoes == 6 && m.trocas == 8) {
+    printf("PASSOU: metricas quick {5,1,4,2,8}\n");
+} else {
+    printf("FALHOU: metricas quick {5,1,4,2,8} (esperado 6/8, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
+int v8[] = {1, 2, 3, 4, 5};
+m.comparacoes = 0;
+m.trocas = 0;
+quickSort(v8, 5, &m);
+if (m.comparacoes == 6 && m.trocas == 8) {
+    printf("PASSOU: metricas quick {1,2,3,4,5}\n");
+} else {
+    printf("FALHOU: metricas quick {1,2,3,4,5} (esperado 6/8, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
     return falhas;
 }
 
@@ -164,6 +188,7 @@ int main(void) {
     falhas += testaAlgoritmo("selection", selectionSort);
     falhas += testaAlgoritmo("insertion", insertionSort);
     falhas += testaAlgoritmo("merge", mergeSort);
+    falhas += testaAlgoritmo("quick", quickSort);
     falhas += testaMetricas();
 
     if (falhas == 0) {
