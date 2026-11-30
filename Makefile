@@ -12,6 +12,11 @@ TEST_OBJS = $(TEST_SRCS:.c=.o)
 TEST_TARGET = test_basic
 
 COV_FLAGS = -std=c11 -O0 -g --coverage $(WARN)
+PROF_FLAGS = -std=c11 -O0 -g -pg $(WARN)
+PROF_TARGET = sort_profile
+
+N ?= 30000
+ALG ?=
 
 all: $(TARGET)
 
@@ -43,5 +48,18 @@ coverage: clean
 	rm -f $(TEST_OBJS) $(TEST_TARGET) *.gcda *.gcno src/basicos/*.gcda src/basicos/*.gcno src/avancados/*.gcda src/avancados/*.gcno tests/*.gcda tests/*.gcno
 	cat docs/gcov/resumo.txt
 
+profile: $(SRCS)
+	mkdir -p docs
+	$(CC) $(PROF_FLAGS) -o $(PROF_TARGET) $(SRCS)
+	./$(PROF_TARGET) $(N) $(ALG)
+	gprof $(PROF_TARGET) gmon.out > docs/perfil_bruto.txt
+	rm -f $(PROF_TARGET) gmon.out
+	head -n 35 docs/perfil_bruto.txt
+
+cppcheck:
+	mkdir -p docs
+	cppcheck --enable=warning,style,performance,portability --std=c11 --inline-suppr --suppress=missingIncludeSystem src tests 2> docs/cppcheck_bruto.txt
+	cat docs/cppcheck_bruto.txt
+
 clean:
-	rm -f $(OBJS) $(TEST_OBJS) $(TARGET) $(TEST_TARGET) *.gcda *.gcno *.gcov src/basicos/*.gcda src/basicos/*.gcno src/avancados/*.gcda src/avancados/*.gcno tests/*.gcda tests/*.gcno
+	rm -f $(OBJS) $(TEST_OBJS) $(TARGET) $(TEST_TARGET) $(PROF_TARGET) gmon.out *.gcda *.gcno *.gcov src/basicos/*.gcda src/basicos/*.gcno src/avancados/*.gcda src/avancados/*.gcno tests/*.gcda tests/*.gcno

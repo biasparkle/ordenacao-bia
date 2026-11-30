@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
 
     const char *nomes[] = {"bubble", "selection", "insertion", "merge", "quick", "heap"};
     FuncaoSort funcoes[] = {bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, heapSort};
-    int total_algs = 5;
+    int total_algs = 6;
 
     int *orig = malloc((size_t)n * sizeof(int));
     if (orig == NULL) {
