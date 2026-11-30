@@ -106,6 +106,54 @@ static int testaMetricas(void) {
         falhas++;
     }
 
+    int v3[] = {5, 1, 4, 2, 8};
+m.comparacoes = 0;
+m.trocas = 0;
+selectionSort(v3, 5, &m);
+if (m.comparacoes == 10 && m.trocas == 2) {
+    printf("PASSOU: metricas selection {5,1,4,2,8}\n");
+} else {
+    printf("FALHOU: metricas selection {5,1,4,2,8} (esperado 10/2, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
+    int v4[] = {5, 1, 4, 2, 8};
+m.comparacoes = 0;
+m.trocas = 0;
+insertionSort(v4, 5, &m);
+if (m.comparacoes == 7 && m.trocas == 4) {
+    printf("PASSOU: metricas insertion {5,1,4,2,8}\n");
+} else {
+    printf("FALHOU: metricas insertion {5,1,4,2,8} (esperado 7/4, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
+int v5[] = {5, 1, 4, 2, 8};
+m.comparacoes = 0;
+m.trocas = 0;
+mergeSort(v5, 5, &m);
+if (m.comparacoes == 8 && m.trocas == 12) {
+    printf("PASSOU: metricas merge {5,1,4,2,8}\n");
+} else {
+    printf("FALHOU: metricas merge {5,1,4,2,8} (esperado 8/12, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
+int v6[] = {1, 2, 3, 4, 5};
+m.comparacoes = 0;
+m.trocas = 0;
+mergeSort(v6, 5, &m);
+if (m.comparacoes == 7 && m.trocas == 12) {
+    printf("PASSOU: metricas merge {1,2,3,4,5}\n");
+} else {
+    printf("FALHOU: metricas merge {1,2,3,4,5} (esperado 7/12, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
     return falhas;
 }
 
@@ -113,6 +161,9 @@ int main(void) {
     int falhas = 0;
 
     falhas += testaAlgoritmo("bubble", bubbleSort);
+    falhas += testaAlgoritmo("selection", selectionSort);
+    falhas += testaAlgoritmo("insertion", insertionSort);
+    falhas += testaAlgoritmo("merge", mergeSort);
     falhas += testaMetricas();
 
     if (falhas == 0) {
