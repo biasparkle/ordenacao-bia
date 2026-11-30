@@ -1,0 +1,26 @@
+File 'src/basicos/bubble.c'
+Lines executed:100.00% of 18
+Creating 'bubble.c.gcov'
+
+File 'src/basicos/insertion.c'
+Lines executed:100.00% of 14
+Creating 'insertion.c.gcov'
+
+File 'src/basicos/selection.c'
+Lines executed:100.00% of 17
+Creating 'selection.c.gcov'
+
+Lines executed:100.00% of 49
+File 'src/avancados/heap.c'
+Lines executed:100.00% of 31
+Creating 'heap.c.gcov'
+
+File 'src/avancados/merge.c'
+Lines executed:93.94% of 33
+Creating 'merge.c.gcov'
+
+File 'src/avancados/quick.c'
+Lines executed:100.00% of 30
+Creating 'quick.c.gcov'
+
+Lines executed:97.87% of 94

@@ -1,0 +1,32 @@
+        -:    0:Source:src/basicos/bubble.c
+        -:    1:#include <stdbool.h>
+        -:    2:#include "../algoritmos.h"
+        -:    3:
+       33:    4:static void troca(int *a, int *b) {
+       33:    5:    int temp = *a;
+       33:    6:    *a = *b;
+       33:    7:    *b = temp;
+       33:    8:}
+        -:    9:
+        9:   10:void bubbleSort(int v[], int n, Metricas *m) {
+        9:   11:    if (n < 2) {
+        2:   12:        return;
+        -:   13:    }
+        -:   14:
+       22:   15:    for (int i = 0; i < n - 1; i++) {
+       21:   16:        bool trocou = false;
+        -:   17:
+       87:   18:        for (int j = 0; j < n - 1 - i; j++) {
+       66:   19:            m->comparacoes++;
+       66:   20:            if (v[j] > v[j + 1]) {
+       33:   21:                troca(&v[j], &v[j + 1]);
+       33:   22:                m->trocas++;
+       33:   23:                trocou = true;
+        -:   24:            }
+        -:   25:        }
+        -:   26:
+       21:   27:        if (!trocou) {
+        6:   28:            break;
+        -:   29:        }
+        -:   30:    }
+        -:   31:}

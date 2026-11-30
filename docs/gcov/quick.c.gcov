@@ -1,0 +1,49 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+       66:    3:static void troca(int *a, int *b) {
+       66:    4:    int temp = *a;
+       66:    5:    *a = *b;
+       66:    6:    *b = temp;
+       66:    7:}
+        -:    8:
+       22:    9:static int particiona(int v[], int ini, int fim, Metricas *m) {
+        -:   10:    /* O pivo do meio evita o pior caso O(n^2) em vetores ja ordenados ou invertidos. */
+       22:   11:    int meio = ini + (fim - ini) / 2;
+       22:   12:    troca(&v[meio], &v[fim]);
+       22:   13:    m->trocas++;
+        -:   14:
+       22:   15:    int pivo = v[fim];
+       22:   16:    int i = ini - 1;
+        -:   17:
+       77:   18:    for (int j = ini; j <= fim - 1; j++) {
+       55:   19:        m->comparacoes++;
+       55:   20:        if (v[j] <= pivo) {
+       22:   21:            i++;
+       22:   22:            troca(&v[i], &v[j]);
+       22:   23:            m->trocas++;
+        -:   24:        }
+        -:   25:    }
+        -:   26:
+       22:   27:    troca(&v[i + 1], &v[fim]);
+       22:   28:    m->trocas++;
+       22:   29:    return i + 1;
+        -:   30:}
+        -:   31:
+       51:   32:static void quickRec(int v[], int ini, int fim, Metricas *m) {
+       51:   33:    if (ini >= fim) {
+       29:   34:        return;
+        -:   35:    }
+        -:   36:
+       22:   37:    int posPivo = particiona(v, ini, fim, m);
+       22:   38:    quickRec(v, ini, posPivo - 1, m);
+       22:   39:    quickRec(v, posPivo + 1, fim, m);
+        -:   40:}
+        -:   41:
+        9:   42:void quickSort(int v[], int n, Metricas *m) {
+        9:   43:    if (n < 2) {
+        2:   44:        return;
+        -:   45:    }
+        -:   46:
+        7:   47:    quickRec(v, 0, n - 1, m);
+        -:   48:}
