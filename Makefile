@@ -8,7 +8,10 @@ OBJS = $(SRCS:.c=.o)
 TARGET = sort_main
 
 TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
+TEST_OBJS = $(TEST_SRCS:.c=.o)
 TEST_TARGET = test_basic
+
+COV_FLAGS = -std=c11 -O0 -g --coverage $(WARN)
 
 all: $(TARGET)
 
@@ -22,5 +25,23 @@ test: $(TEST_SRCS)
 	$(CC) $(CFLAGS) -o $(TEST_TARGET) $(TEST_SRCS)
 	./$(TEST_TARGET)
 
+coverage: clean
+	mkdir -p docs/gcov
+	rm -f docs/gcov/*
+	$(CC) $(COV_FLAGS) -c tests/test_basic.c -o tests/test_basic.o
+	$(CC) $(COV_FLAGS) -c src/basicos/bubble.c -o src/basicos/bubble.o
+	$(CC) $(COV_FLAGS) -c src/basicos/selection.c -o src/basicos/selection.o
+	$(CC) $(COV_FLAGS) -c src/basicos/insertion.c -o src/basicos/insertion.o
+	$(CC) $(COV_FLAGS) -c src/avancados/merge.c -o src/avancados/merge.o
+	$(CC) $(COV_FLAGS) -c src/avancados/quick.c -o src/avancados/quick.o
+	$(CC) $(COV_FLAGS) -c src/avancados/heap.c -o src/avancados/heap.o
+	$(CC) $(COV_FLAGS) -o $(TEST_TARGET) $(TEST_OBJS)
+	./$(TEST_TARGET)
+	gcov -o src/basicos src/basicos/*.c > docs/gcov/resumo.txt
+	gcov -o src/avancados src/avancados/*.c >> docs/gcov/resumo.txt
+	mv -f *.gcov docs/gcov/
+	rm -f $(TEST_OBJS) $(TEST_TARGET) *.gcda *.gcno src/basicos/*.gcda src/basicos/*.gcno src/avancados/*.gcda src/avancados/*.gcno tests/*.gcda tests/*.gcno
+	cat docs/gcov/resumo.txt
+
 clean:
-	rm -f $(OBJS) $(TARGET) $(TEST_TARGET)
+	rm -f $(OBJS) $(TEST_OBJS) $(TARGET) $(TEST_TARGET) *.gcda *.gcno *.gcov src/basicos/*.gcda src/basicos/*.gcno src/avancados/*.gcda src/avancados/*.gcno tests/*.gcda tests/*.gcno
