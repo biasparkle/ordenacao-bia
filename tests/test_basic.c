@@ -6,6 +6,10 @@
 typedef void (*FuncaoSort)(int[], int, Metricas *);
 
 static long somaVetor(const int v[], int n) {
+    if (v == NULL || n <= 0) {
+        return 0;
+        }
+
     long soma = 0;
     for (int i = 0; i < n; i++) {
         soma += v[i];
@@ -14,6 +18,10 @@ static long somaVetor(const int v[], int n) {
 }
 
 static int verifica(const int v[], int n, long somaOriginal) {
+    if (v == NULL || n <= 0) {
+        return somaOriginal == 0;
+        }
+    
     for (int i = 0; i < n - 1; i++) {
         if (v[i] > v[i + 1]) {
             return 0;
