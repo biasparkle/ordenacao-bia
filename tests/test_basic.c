@@ -178,6 +178,30 @@ if (m.comparacoes == 6 && m.trocas == 8) {
     falhas++;
 }
 
+int v9[] = {5, 1, 4, 2, 8};
+m.comparacoes = 0;
+m.trocas = 0;
+heapSort(v9, 5, &m);
+if (m.comparacoes == 12 && m.trocas == 10) {
+    printf("PASSOU: metricas heap {5,1,4,2,8}\n");
+} else {
+    printf("FALHOU: metricas heap {5,1,4,2,8} (esperado 12/10, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
+int v10[] = {1, 2, 3, 4, 5};
+m.comparacoes = 0;
+m.trocas = 0;
+heapSort(v10, 5, &m);
+if (m.comparacoes == 12 && m.trocas == 10) {
+    printf("PASSOU: metricas heap {1,2,3,4,5}\n");
+} else {
+    printf("FALHOU: metricas heap {1,2,3,4,5} (esperado 12/10, obteve %lu/%lu)\n",
+           m.comparacoes, m.trocas);
+    falhas++;
+}
+
     return falhas;
 }
 
@@ -189,6 +213,7 @@ int main(void) {
     falhas += testaAlgoritmo("insertion", insertionSort);
     falhas += testaAlgoritmo("merge", mergeSort);
     falhas += testaAlgoritmo("quick", quickSort);
+    falhas += testaAlgoritmo("heap", heapSort);
     falhas += testaMetricas();
 
     if (falhas == 0) {

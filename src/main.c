@@ -38,8 +38,8 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    const char *nomes[] = {"bubble", "selection", "insertion", "merge", "quick"};
-    FuncaoSort funcoes[] = {bubbleSort, selectionSort, insertionSort, mergeSort, quickSort};
+    const char *nomes[] = {"bubble", "selection", "insertion", "merge", "quick", "heap"};
+    FuncaoSort funcoes[] = {bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, heapSort};
     int total_algs = 5;
 
     int *orig = malloc((size_t)n * sizeof(int));
