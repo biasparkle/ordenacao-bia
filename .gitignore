@@ -7,4 +7,4 @@ gmon.out
 /sort_main
 /sort_profile
 /test_basic
-/bench_sort
+/sort_bench
