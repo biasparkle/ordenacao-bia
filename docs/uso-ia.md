@@ -38,4 +38,6 @@ Fiz o trabalho sozinha, mas pedi para a IA me ajudar com o estudo e a organizaç
 - [x] Não submeti blocos inteiros sem revisão linha a linha
 
 ## Reflexão Final (3-5 linhas)
-_(escrever no final, com suas palavras: onde a IA ajudou, onde atrapalhou, e o que você aprendeu conferindo as respostas)_
+## Reflexão Final
+
+O uso do assistente de IA ajudou na organização inicial do projeto, a escrita de código repetitivo (como os casos de teste e o esqueleto do benchmark) e a configuração de ferramentas. É notório que a revisão humana e os testes automatizados são indispensáveis, sem conferir os detalhes do enunciado e contar com a revisão de um colega, teriam passado detalhes importante que não me atentei na hora da programação. Não posso dizer que é um mérito só meu, querendo ou não a IA ajudou e facilitou bastante para a construção do código em termos de conhecimento e em linguagem de programação, mas não substitui o trabalho manual minucioso. 
